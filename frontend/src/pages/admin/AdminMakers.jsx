@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Trash2, Edit, Save, X, Sparkles, Check } from 'lucide-react';
 import api from '../../config/api';
+import { BrandIcon } from '../../components/BrandLogos';
 
 export default function AdminMakers() {
   const [makers, setMakers] = useState([]);
@@ -244,8 +245,8 @@ export default function AdminMakers() {
               ) : makers.map((maker) => (
                 <tr key={maker._id} className="hover:bg-white/[0.02]">
                   <td className="px-5 py-3">
-                    <div className="w-10 h-7 bg-black/80 rounded-lg p-1 border border-[#222432] flex items-center justify-center">
-                      <img src={maker.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
+                    <div className="w-10 h-7 bg-black/80 rounded-lg p-1 border border-[#222432] flex items-center justify-center text-slate-200">
+                      <BrandIcon brand={maker.name} className="max-h-full max-w-full" />
                     </div>
                   </td>
                   <td className="px-4 py-3 font-bold text-white">{maker.name}</td>
