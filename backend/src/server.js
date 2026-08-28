@@ -46,6 +46,23 @@ app.use(cors({
 app.use(express.json({ limit: '20mb' }));
 app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 
+// Root Route
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Khan Japan Motors API is active & running',
+    dealership: 'Khan Japan Motors (Sahiwal, Punjab, Pakistan)',
+    contact: '+92 304 6638500',
+    endpoints: {
+      health: '/api/health',
+      cars: '/api/cars',
+      deals: '/api/deals',
+      analytics: '/api/analytics/dashboard'
+    },
+    timestamp: new Date()
+  });
+});
+
 // Health / Status Route
 app.get('/api/health', (req, res) => {
   res.json({
