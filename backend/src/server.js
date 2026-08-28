@@ -64,13 +64,24 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// API Routes
+// API Routes (Mounted on both /api and direct paths)
 app.use('/api/cars', carRoutes);
+app.use('/cars', carRoutes);
+
 app.use('/api/deals', dealRoutes);
+app.use('/deals', dealRoutes);
+
 app.use('/api/sales', salesRoutes);
+app.use('/sales', salesRoutes);
+
 app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
+
 app.use('/api/analytics', analyticsRoutes);
+app.use('/analytics', analyticsRoutes);
+
 app.use('/api/upload', uploadRoutes);
+app.use('/upload', uploadRoutes);
 
 // Global 404 Handler
 app.use((req, res) => {
