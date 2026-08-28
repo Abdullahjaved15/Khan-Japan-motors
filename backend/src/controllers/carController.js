@@ -10,18 +10,25 @@ export const getAllCars = async (req, res) => {
     const {
       search,
       brand,
+      maker,
       model,
       yearMin,
       yearMax,
+      yearFrom,
+      yearTo,
       priceMin,
       priceMax,
       mileageMax,
+      engineFrom,
+      engineTo,
       transmission,
       fuelType,
       bodyType,
       condition,
       status,
       featured,
+      oneprice,
+      isOnePrice,
       sortBy = 'createdAt',
       order = 'desc',
       page = 1,
@@ -39,8 +46,13 @@ export const getAllCars = async (req, res) => {
       query.featured = true;
     }
 
-    if (brand && brand !== 'all') {
-      query.brand = new RegExp(`^${brand}$`, 'i');
+    if (oneprice === 'true' || isOnePrice === 'true') {
+      query.isOnePrice = true;
+    }
+
+    const selectedBrand = brand || maker;
+    if (selectedBrand && selectedBrand !== 'all') {
+      query.brand = new RegExp(`^${selectedBrand}$`, 'i');
     }
 
     if (model && model !== 'all') {
@@ -63,10 +75,20 @@ export const getAllCars = async (req, res) => {
       query.condition = condition;
     }
 
-    if (yearMin || yearMax) {
+    const yFrom = yearFrom || yearMin;
+    const yTo = yearTo || yearMax;
+    if (yFrom || yTo) {
       query.year = {};
-      if (yearMin) query.year.$gte = Number(yearMin);
-      if (yearMax) query.year.$lte = Number(yearMax);
+      if (yFrom) query.year.$gte = Number(yFrom);
+      if (yTo) query.year.$lte = Number(yTo);
+    }
+
+    const eFrom = engineFrom;
+    const eTo = engineTo;
+    if (eFrom || eTo) {
+      query.engineCc = {};
+      if (eFrom) query.engineCc.$gte = Number(eFrom);
+      if (eTo) query.engineCc.$lte = Number(eTo);
     }
 
     if (priceMin || priceMax) {

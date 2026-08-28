@@ -61,6 +61,7 @@ const carSchema = new mongoose.Schema({
     index: true
   },
   featured: { type: Boolean, default: false, index: true },
+  isOnePrice: { type: Boolean, default: false, index: true },
   
   images: [carImageSchema],
   documents: [carDocumentSchema],

@@ -36,8 +36,8 @@ export default function AdminAddEditCar() {
   const [auctionGrade, setAuctionGrade] = useState('4.5');
   const [condition, setCondition] = useState('Fresh Import');
   const [registrationCity, setRegistrationCity] = useState('Unregistered');
-  const [description, setDescription] = useState('');
   const [featured, setFeatured] = useState(false);
+  const [isOnePrice, setIsOnePrice] = useState(false);
   const [status, setStatus] = useState('available');
 
   // Features list
@@ -82,6 +82,7 @@ export default function AdminAddEditCar() {
             setRegistrationCity(c.registrationCity);
             setDescription(c.description || '');
             setFeatured(c.featured || false);
+            setIsOnePrice(c.isOnePrice || false);
             setStatus(c.status || 'available');
             setFeatures(c.features || []);
             setImages(c.images || []);
@@ -222,6 +223,7 @@ export default function AdminAddEditCar() {
       registrationCity,
       description,
       featured,
+      isOnePrice,
       status,
       features,
       images,
@@ -541,7 +543,7 @@ export default function AdminAddEditCar() {
             />
           </div>
 
-          <div className="flex items-center gap-6 pt-2">
+          <div className="flex flex-wrap items-center gap-6 pt-2">
             <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
@@ -550,6 +552,16 @@ export default function AdminAddEditCar() {
                 className="accent-[#E10600] w-4 h-4 rounded"
               />
               <span>Mark as Featured on Homepage</span>
+            </label>
+
+            <label className="flex items-center gap-2 text-xs text-emerald-400 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isOnePrice}
+                onChange={(e) => setIsOnePrice(e.target.checked)}
+                className="accent-emerald-500 w-4 h-4 rounded"
+              />
+              <span className="font-semibold">Oneprice Car (Fixed Price / No Bargaining)</span>
             </label>
           </div>
         </div>

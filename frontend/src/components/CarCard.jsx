@@ -67,6 +67,11 @@ export default function CarCard({ car }) {
             Featured
           </span>
         )}
+        {car.isOnePrice && !isSold && (
+          <span className="px-2 py-0.5 rounded-md bg-emerald-600/90 text-white font-bold text-[10px] shadow-sm w-fit uppercase tracking-wider">
+            Fixed Price
+          </span>
+        )}
         {car.auctionGrade && (
           <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-amber-300 font-bold text-[10px] border border-amber-500/30 w-fit">
             Grade {car.auctionGrade}

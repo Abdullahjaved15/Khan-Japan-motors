@@ -9,10 +9,12 @@ import {
   Sparkles, 
   X, 
   ChevronDown, 
-  Check
+  Check,
+  BadgePercent
 } from 'lucide-react';
 import api from '../config/api';
 import CarCard, { formatPKR } from '../components/CarCard';
+import StructuredSearchBar from '../components/StructuredSearchBar';
 
 export default function Inventory() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -23,16 +25,36 @@ export default function Inventory() {
 
   // Filters State
   const [search, setSearch] = useState(searchParams.get('search') || '');
-  const [brand, setBrand] = useState(searchParams.get('brand') || 'all');
+  const [brand, setBrand] = useState(searchParams.get('brand') || searchParams.get('maker') || 'all');
+  const [model, setModel] = useState(searchParams.get('model') || 'all');
   const [status, setStatus] = useState(searchParams.get('status') || 'all');
+  const [oneprice, setOneprice] = useState(searchParams.get('oneprice') === 'true');
   const [fuelType, setFuelType] = useState(searchParams.get('fuelType') || 'all');
   const [transmission, setTransmission] = useState(searchParams.get('transmission') || 'all');
   const [bodyType, setBodyType] = useState(searchParams.get('bodyType') || 'all');
   const [condition, setCondition] = useState(searchParams.get('condition') || 'all');
+  const [yearFrom, setYearFrom] = useState(searchParams.get('yearFrom') || '');
+  const [yearTo, setYearTo] = useState(searchParams.get('yearTo') || '');
+  const [engineFrom, setEngineFrom] = useState(searchParams.get('engineFrom') || '');
+  const [engineTo, setEngineTo] = useState(searchParams.get('engineTo') || '');
   const [priceMax, setPriceMax] = useState(searchParams.get('priceMax') || '');
   const [sortBy, setSortBy] = useState(searchParams.get('sortBy') || 'createdAt');
 
+  const [showAdvancedSearch, setShowAdvancedSearch] = useState(false);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  // Sync state with URL params changes
+  useEffect(() => {
+    setBrand(searchParams.get('brand') || searchParams.get('maker') || 'all');
+    setModel(searchParams.get('model') || 'all');
+    setStatus(searchParams.get('status') || 'all');
+    setOneprice(searchParams.get('oneprice') === 'true');
+    setFuelType(searchParams.get('fuelType') || 'all');
+    setYearFrom(searchParams.get('yearFrom') || '');
+    setYearTo(searchParams.get('yearTo') || '');
+    setEngineFrom(searchParams.get('engineFrom') || '');
+    setEngineTo(searchParams.get('engineTo') || '');
+  }, [searchParams]);
 
   const fetchCars = async () => {
     setLoading(true);
@@ -40,11 +62,17 @@ export default function Inventory() {
       const params = new URLSearchParams();
       if (search) params.append('search', search);
       if (brand !== 'all') params.append('brand', brand);
+      if (model !== 'all') params.append('model', model);
       if (status !== 'all') params.append('status', status);
+      if (oneprice) params.append('oneprice', 'true');
       if (fuelType !== 'all') params.append('fuelType', fuelType);
       if (transmission !== 'all') params.append('transmission', transmission);
       if (bodyType !== 'all') params.append('bodyType', bodyType);
       if (condition !== 'all') params.append('condition', condition);
+      if (yearFrom) params.append('yearFrom', yearFrom);
+      if (yearTo) params.append('yearTo', yearTo);
+      if (engineFrom) params.append('engineFrom', engineFrom);
+      if (engineTo) params.append('engineTo', engineTo);
       if (priceMax) params.append('priceMax', priceMax);
       if (sortBy) params.append('sortBy', sortBy);
 
@@ -62,7 +90,7 @@ export default function Inventory() {
 
   useEffect(() => {
     fetchCars();
-  }, [brand, status, fuelType, transmission, bodyType, condition, priceMax, sortBy]);
+  }, [brand, model, status, oneprice, fuelType, transmission, bodyType, condition, yearFrom, yearTo, engineFrom, engineTo, priceMax, sortBy]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -72,17 +100,23 @@ export default function Inventory() {
   const handleResetFilters = () => {
     setSearch('');
     setBrand('all');
+    setModel('all');
     setStatus('all');
+    setOneprice(false);
     setFuelType('all');
     setTransmission('all');
     setBodyType('all');
     setCondition('all');
+    setYearFrom('');
+    setYearTo('');
+    setEngineFrom('');
+    setEngineTo('');
     setPriceMax('');
     setSortBy('createdAt');
     setSearchParams({});
   };
 
-  const brandsList = ['all', 'Toyota', 'Honda', 'Suzuki', 'Daihatsu', 'Nissan', 'Mazda'];
+  const brandsList = ['all', 'Toyota', 'Honda', 'Suzuki', 'Daihatsu', 'Nissan', 'Mazda', 'Mitsubishi'];
   const fuelTypesList = ['all', 'Hybrid', 'Petrol', 'Electric', 'Plug-in Hybrid'];
   const bodyTypesList = ['all', 'SUV', 'Sedan', 'Hatchback', 'Crossover', 'Van/MPV'];
 
@@ -104,8 +138,16 @@ export default function Inventory() {
           </p>
         </div>
 
-        {/* Mobile Filter Toggle & Sort Dropdown */}
+        {/* Action Controls */}
         <div className="flex items-center gap-3">
+          <button
+            onClick={() => setShowAdvancedSearch(!showAdvancedSearch)}
+            className="px-4 py-2 rounded-xl bg-[#14151D] border border-[#272938] text-xs font-semibold text-white flex items-center gap-2 hover:border-[#E10600]/40 transition-colors"
+          >
+            <Filter className="w-4 h-4 text-[#E10600]" />
+            <span>{showAdvancedSearch ? 'Hide Advanced Search' : 'Structured Search Bar'}</span>
+          </button>
+
           <button
             onClick={() => setMobileFilterOpen(true)}
             className="lg:hidden px-4 py-2 rounded-xl bg-[#14151D] border border-[#272938] text-xs font-semibold text-white flex items-center gap-2"
@@ -115,7 +157,7 @@ export default function Inventory() {
           </button>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-400 hidden sm:inline-block">Sort by:</span>
+            <span className="text-xs text-slate-400 hidden sm:inline-block">Sort:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -130,6 +172,18 @@ export default function Inventory() {
           </div>
         </div>
       </div>
+
+      {/* Expandable Structured Search Bar */}
+      {showAdvancedSearch && (
+        <div className="animate-fade-in">
+          <StructuredSearchBar
+            initialFilters={{ brand, model, yearFrom, yearTo, engineFrom, engineTo }}
+            onSearch={(params) => {
+              setSearchParams(params);
+            }}
+          />
+        </div>
+      )}
 
       {/* Main Grid with Filter Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -165,6 +219,22 @@ export default function Inventory() {
               />
               <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2.5" />
             </form>
+          </div>
+
+          {/* Oneprice Cars Toggle */}
+          <div className="p-3 rounded-xl bg-[#12131C] border border-[#232534]">
+            <label className="flex items-center gap-2.5 text-xs font-bold text-white cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={oneprice}
+                onChange={(e) => setOneprice(e.target.checked)}
+                className="w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+              />
+              <span className="flex items-center gap-1.5 text-emerald-400">
+                <BadgePercent className="w-4 h-4" />
+                Oneprice Fixed Price Only
+              </span>
+            </label>
           </div>
 
           {/* Availability / Sold Status Toggle */}
@@ -213,9 +283,9 @@ export default function Inventory() {
                 <button
                   key={b}
                   type="button"
-                  onClick={() => setBrand(b)}
+                  onClick={() => { setBrand(b); setModel('all'); }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
-                    brand === b
+                    brand.toLowerCase() === b.toLowerCase()
                       ? 'bg-[#E10600] text-white border border-[#E10600]'
                       : 'bg-[#14151D] text-slate-300 border border-[#232532] hover:border-slate-500'
                   }`}
@@ -346,6 +416,18 @@ export default function Inventory() {
             </div>
 
             {/* Mobile Filters Content */}
+            <div className="p-3 rounded-xl bg-[#12131C] border border-[#232534]">
+              <label className="flex items-center gap-2 text-xs font-bold text-emerald-400">
+                <input
+                  type="checkbox"
+                  checked={oneprice}
+                  onChange={(e) => setOneprice(e.target.checked)}
+                  className="w-4 h-4 rounded accent-emerald-500"
+                />
+                <span>Oneprice Fixed Price</span>
+              </label>
+            </div>
+
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">Status</label>
               <select

@@ -4,8 +4,161 @@ import Car from './models/Car.js';
 import User from './models/User.js';
 import DealRequest from './models/DealRequest.js';
 import SaleHistory from './models/SaleHistory.js';
+import Maker from './models/Maker.js';
+import HeroBanner from './models/HeroBanner.js';
+import PopularRanking from './models/PopularRanking.js';
+import SiteSettings from './models/SiteSettings.js';
 
 dotenv.config();
+
+const sampleMakers = [
+  {
+    name: 'Toyota',
+    logoUrl: 'https://www.carlogos.org/car-logos/toyota-logo-2020-europe-white.png',
+    models: ['Land Cruiser Prado', 'Prius', 'Aqua', 'Premio', 'Corolla Axio', 'Corolla Fielder', 'Vitz', 'Yaris', 'Passo', 'Crown', 'Hilux Revo'],
+    sortOrder: 1,
+    isActive: true
+  },
+  {
+    name: 'Honda',
+    logoUrl: 'https://www.carlogos.org/car-logos/honda-logo-2000-full-640.png',
+    models: ['Vezel', 'Fit', 'Grace', 'Civic', 'Freed', 'N-Box', 'N-Wgn', 'CR-V'],
+    sortOrder: 2,
+    isActive: true
+  },
+  {
+    name: 'Suzuki',
+    logoUrl: 'https://www.carlogos.org/car-logos/suzuki-logo-2000-640.png',
+    models: ['Alto', 'Alto Lapin', 'Hustler', 'Wagon R', 'Every', 'Jimny', 'Swift', 'Spacia'],
+    sortOrder: 3,
+    isActive: true
+  },
+  {
+    name: 'Daihatsu',
+    logoUrl: 'https://www.carlogos.org/car-logos/daihatsu-logo-white.png',
+    models: ['Mira', 'Mira e:S', 'Move', 'Cast', 'Tanto', 'Hijet', 'Rocky', 'Thor'],
+    sortOrder: 4,
+    isActive: true
+  },
+  {
+    name: 'Nissan',
+    logoUrl: 'https://www.carlogos.org/car-logos/nissan-logo-2020-white.png',
+    models: ['Note', 'Note e-POWER', 'Dayz', 'Dayz Roox', 'X-Trail', 'Juke', 'Serena', 'Leaf'],
+    sortOrder: 5,
+    isActive: true
+  },
+  {
+    name: 'Mazda',
+    logoUrl: 'https://www.carlogos.org/car-logos/mazda-logo-2018-vertical-white.png',
+    models: ['Demio', 'Mazda2', 'Mazda3', 'CX-3', 'CX-5', 'Flair'],
+    sortOrder: 6,
+    isActive: true
+  },
+  {
+    name: 'Mitsubishi',
+    logoUrl: 'https://www.carlogos.org/car-logos/mitsubishi-logo-white.png',
+    models: ['EK Wagon', 'EK Custom', 'Pajero', 'Outlander PHEV', 'Mirage'],
+    sortOrder: 7,
+    isActive: true
+  }
+];
+
+const sampleBanners = [
+  {
+    title: 'Direct Japanese Auction Imports',
+    subtitle: '100% Genuine USS Tokyo & CAA Auction Sheets Verified · Nationwide Delivery Across Pakistan',
+    badgeText: 'Grade 5.0 & 4.5 Auction Verified',
+    imageUrl: 'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=1600&q=80',
+    linkUrl: '/inventory',
+    sortOrder: 1,
+    isActive: true
+  },
+  {
+    title: 'Eco Hybrid & Fuel Savers',
+    subtitle: 'Experience 25+ km/L fuel efficiency with Toyota Prius, Aqua, and Honda Vezel e:HEV',
+    badgeText: 'Fixed Oneprice Deals Available',
+    imageUrl: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1600&q=80',
+    linkUrl: '/inventory?oneprice=true',
+    sortOrder: 2,
+    isActive: true
+  },
+  {
+    title: 'Certified Kei Cars & Hatchbacks',
+    subtitle: 'Suzuki Alto Lapin, Daihatsu Mira e:S, and Nissan Dayz with Free 1st-Month Service',
+    badgeText: 'Low Mileage Japanese Units',
+    imageUrl: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1600&q=80',
+    linkUrl: '/inventory?fuelType=Petrol',
+    sortOrder: 3,
+    isActive: true
+  }
+];
+
+const sampleRankings = [
+  {
+    rankPosition: 1,
+    makerName: 'Toyota',
+    modelName: 'Land Cruiser Prado',
+    tagline: 'Most Wanted Luxury SUV in Pakistan',
+    imageUrl: 'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=800&q=80',
+    isActive: true
+  },
+  {
+    rankPosition: 2,
+    makerName: 'Toyota',
+    modelName: 'Prius',
+    tagline: 'Top Selling Japanese Hybrid Sedan',
+    imageUrl: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80',
+    isActive: true
+  },
+  {
+    rankPosition: 3,
+    makerName: 'Honda',
+    modelName: 'Vezel',
+    tagline: 'Premier Compact Hybrid Crossover',
+    imageUrl: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+    isActive: true
+  },
+  {
+    rankPosition: 4,
+    makerName: 'Suzuki',
+    modelName: 'Alto',
+    tagline: 'Pakistan’s Favorite Everyday 660cc Saver',
+    imageUrl: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80',
+    isActive: true
+  },
+  {
+    rankPosition: 5,
+    makerName: 'Toyota',
+    modelName: 'Aqua',
+    tagline: 'High Efficiency 1500cc Urban Hybrid',
+    imageUrl: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=800&q=80',
+    isActive: true
+  },
+  {
+    rankPosition: 6,
+    makerName: 'Daihatsu',
+    modelName: 'Mira',
+    tagline: 'Eco Idle Technology 25+ km/L',
+    imageUrl: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80',
+    isActive: true
+  },
+  {
+    rankPosition: 7,
+    makerName: 'Nissan',
+    modelName: 'Note',
+    tagline: 'Instant Torque e-Power Electric Drive',
+    imageUrl: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=800&q=80',
+    isActive: true
+  },
+  {
+    rankPosition: 8,
+    makerName: 'Toyota',
+    modelName: 'Premio',
+    tagline: 'Executive Luxury Comfort Sedan',
+    imageUrl: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80',
+    isActive: true
+  }
+];
 
 const sampleCars = [
   {
@@ -24,6 +177,7 @@ const sampleCars = [
     condition: 'Fresh Import',
     price: 34500000,
     featured: true,
+    isOnePrice: false,
     status: 'available',
     description: 'Fresh direct Japanese import with 5.0 Auction Sheet verified. TX-L package with 7-seater beige leather interior, 360-degree cameras, Sunroof, Modelista bodykit, Lane Keep Assist, and Pre-Collision Radar.',
     features: ['Sunroof', 'Leather Seats', 'Modelista Bodykit', '360 Camera', 'Cruise Control', 'Push Start', 'Lane Assist', 'Heated Seats'],
@@ -53,6 +207,7 @@ const sampleCars = [
     condition: 'Fresh Import',
     price: 7800000,
     featured: true,
+    isOnePrice: true,
     status: 'available',
     description: 'S Touring Package with full aerodynamic styling, genuine 17-inch alloy wheels, Toyota Safety Sense 2.0, LED projection headlamps, and extraordinary 28 km/L fuel efficiency.',
     features: ['Toyota Safety Sense', '17-inch Alloys', 'Heated Front Seats', 'Wireless Phone Charger', 'Drive Mode Select', 'Parking Sonar'],
@@ -80,6 +235,7 @@ const sampleCars = [
     condition: 'Used (PK)',
     price: 6950000,
     featured: true,
+    isOnePrice: false,
     status: 'available',
     description: 'Top-of-the-line Z Sensing variant with dual-zone climate control, paddle shifters, half leather interior, electronic parking brake with brake hold, and Honda Sensing radar suite.',
     features: ['Honda Sensing', 'Dual Zone Climate', 'Paddle Shifters', 'Brake Hold', 'Adaptive Cruise', 'LED Headlamps'],
@@ -107,6 +263,7 @@ const sampleCars = [
     condition: 'Fresh Import',
     price: 3650000,
     featured: true,
+    isOnePrice: true,
     status: 'available',
     description: 'Exclusive Lapin Mode edition with retro vintage styling, dual tone roof, wooden dashboard accents, 360-degree UV protection glass, and seat heating.',
     features: ['Retro Styling', 'Heated Driver Seat', 'Push Button Start', 'Keyless Entry', 'Traction Control', 'Digital Climate Control'],
@@ -133,6 +290,7 @@ const sampleCars = [
     condition: 'Fresh Import',
     price: 5250000,
     featured: false,
+    isOnePrice: true,
     status: 'available',
     description: 'High-grade G Package with black leather-stitched interior, EV/ECO driving modes, multi-function steering wheel, rear wiper, and factory tinted windows.',
     features: ['EV Mode', 'Multi-function Steering', 'Rear Camera', 'Nanoe Air Purification', 'ABS & Traction Control'],
@@ -157,6 +315,7 @@ const sampleCars = [
     condition: 'Used (PK)',
     price: 2950000,
     featured: false,
+    isOnePrice: true,
     status: 'available',
     description: 'Eco-idle technology giving over 25+ km/L in city conditions. Smart Assist III auto braking safety package, digital speedometer, and excellent air conditioning.',
     features: ['Smart Assist III Radar', 'Eco Idle', 'Digital Meter', 'Power Windows', 'Retractable Mirrors'],
@@ -181,6 +340,7 @@ const sampleCars = [
     condition: 'Used (PK)',
     price: 8900000,
     featured: false,
+    isOnePrice: false,
     status: 'sold',
     description: 'Executive luxury sedan with power driver seat, wooden steering, premium fabric upholstery, chrome trim, and rear reclining seats.',
     features: ['Electric Seats', 'Wooden Trim', 'Push Start', 'Rear Reclining Seats', 'Alloy Rims'],
@@ -214,6 +374,7 @@ const sampleCars = [
     condition: 'Fresh Import',
     price: 4850000,
     featured: false,
+    isOnePrice: false,
     status: 'sold',
     description: '100% Electric motor driven with 1.2L generator. e-Pedal one-pedal driving, ProPILOT highway assist, and instant torque response.',
     features: ['e-Power Drive', 'ProPILOT', 'Digital Dashboard', '360 Camera', 'Emergency Braking'],
@@ -248,15 +409,41 @@ const seedDB = async () => {
         role: 'admin',
         city: 'Sahiwal'
       });
-      console.log('[Seeder] Admin user created');
+      console.log('[Seeder] Admin user verified/created');
     }
 
     // Seed Cars
     await Car.deleteMany({});
     const createdCars = await Car.insertMany(sampleCars);
-    console.log(`[Seeder] Seeded ${createdCars.length} Japanese vehicles`);
+    console.log(`[Seeder] Seeded ${createdCars.length} Japanese vehicles with Oneprice flags`);
 
-    // Create a sample sale record for the sold cars
+    // Seed Makers
+    await Maker.deleteMany({});
+    await Maker.insertMany(sampleMakers);
+    console.log(`[Seeder] Seeded ${sampleMakers.length} Japanese makers with logo assets`);
+
+    // Seed Hero Banners
+    await HeroBanner.deleteMany({});
+    await HeroBanner.insertMany(sampleBanners);
+    console.log(`[Seeder] Seeded ${sampleBanners.length} hero promotional banners`);
+
+    // Seed Popular Rankings
+    await PopularRanking.deleteMany({});
+    await PopularRanking.insertMany(sampleRankings);
+    console.log(`[Seeder] Seeded ${sampleRankings.length} popular model rankings`);
+
+    // Seed Site Settings
+    await SiteSettings.deleteMany({});
+    await SiteSettings.create({
+      welcomeHeading: 'Welcome to Khan Japan Motors!',
+      trustStatement: 'Trusted Direct Importer of Premium Japanese Vehicles in Sahiwal — Nationwide Doorstep Delivery & Free First-Month Service.',
+      safeTradeBadge: 'Safe Trade Guarantee — 100% Authentic Auction Sheets, Verified Mileage & Clear Legal Documentation.',
+      publicStatsEnabled: true,
+      rankingMode: 'manual'
+    });
+    console.log('[Seeder] Seeded default Site Settings & Safe Trade trust badges');
+
+    // Sample Sales History
     await SaleHistory.deleteMany({});
     const soldPremio = createdCars.find(c => c.title.includes('Premio'));
     if (soldPremio) {
@@ -304,7 +491,7 @@ const seedDB = async () => {
       });
     }
 
-    console.log('[Seeder] Database seeding completed successfully!');
+    console.log('[Seeder] Database seeding with all new features completed successfully!');
     process.exit(0);
   } catch (error) {
     console.error('[Seeder Error]', error);

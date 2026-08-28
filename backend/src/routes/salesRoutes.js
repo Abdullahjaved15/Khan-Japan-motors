@@ -2,11 +2,15 @@ import express from 'express';
 import {
   getSalesHistory,
   getCustomerDirectory,
-  getCustomerProfile
+  getCustomerProfile,
+  getPublicSalesStatistics
 } from '../controllers/salesController.js';
 import { requireAdmin } from '../middlewares/auth.js';
 
 const router = express.Router();
+
+// Public Sales Transparency Statistics
+router.get('/public-stats', getPublicSalesStatistics);
 
 // Admin-only sales & customer history
 router.use(requireAdmin);

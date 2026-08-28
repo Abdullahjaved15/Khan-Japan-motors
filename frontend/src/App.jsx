@@ -12,6 +12,7 @@ import CarDetail from './pages/CarDetail';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import CustomerDashboard from './pages/CustomerDashboard';
+import SalesStatistics from './pages/SalesStatistics';
 
 // Admin Pages
 import AdminLayout from './pages/admin/AdminLayout';
@@ -21,6 +22,9 @@ import AdminAddEditCar from './pages/admin/AdminAddEditCar';
 import AdminDeals from './pages/admin/AdminDeals';
 import AdminSales from './pages/admin/AdminSales';
 import AdminCustomers from './pages/admin/AdminCustomers';
+import AdminMakers from './pages/admin/AdminMakers';
+import AdminBannersSettings from './pages/admin/AdminBannersSettings';
+import AdminRankings from './pages/admin/AdminRankings';
 
 export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -42,6 +46,9 @@ export default function App() {
               <Route path="inventory" element={<AdminInventory />} />
               <Route path="add-car" element={<AdminAddEditCar />} />
               <Route path="edit-car/:id" element={<AdminAddEditCar />} />
+              <Route path="makers" element={<AdminMakers />} />
+              <Route path="banners" element={<AdminBannersSettings />} />
+              <Route path="rankings" element={<AdminRankings />} />
               <Route path="deals" element={<AdminDeals />} />
               <Route path="sales" element={<AdminSales />} />
               <Route path="customers" element={<AdminCustomers />} />
@@ -57,6 +64,7 @@ export default function App() {
                     <Routes>
                       <Route path="/" element={<Home />} />
                       <Route path="/inventory" element={<Inventory />} />
+                      <Route path="/sales-statistics" element={<SalesStatistics />} />
                       <Route path="/car/:id" element={<CarDetail onOpenAuthModal={openAuthModal} />} />
                       <Route path="/about" element={<About />} />
                       <Route path="/contact" element={<Contact />} />

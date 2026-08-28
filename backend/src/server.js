@@ -10,6 +10,7 @@ import salesRoutes from './routes/salesRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
+import contentRoutes from './routes/contentRoutes.js';
 
 dotenv.config();
 
@@ -82,6 +83,11 @@ app.use('/analytics', analyticsRoutes);
 
 app.use('/api/upload', uploadRoutes);
 app.use('/upload', uploadRoutes);
+
+app.use('/api/content', contentRoutes);
+app.use('/content', contentRoutes);
+app.use('/api', contentRoutes);
+app.use('/', contentRoutes);
 
 // Global 404 Handler
 app.use((req, res) => {
