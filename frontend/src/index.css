@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #08080A;
+    color: #F1F5F9;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0E12;
+}
+::-webkit-scrollbar-thumb {
+  background: #252836;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E10600;
+}
+
+/* Glassmorphic Cards & Glow */
+.glass-card {
+  background: rgba(18, 18, 23, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(225, 6, 0, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(225, 6, 0, 0.15);
+}
+
+/* Diagonal Sold Ribbon */
+.sold-ribbon-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.sold-ribbon {
+  position: absolute;
+  top: 30px;
+  right: -45px;
+  transform: rotate(45deg);
+  width: 170px;
+  background: linear-gradient(135deg, #B00500 0%, #E10600 50%, #8B0000 100%);
+  color: #FFFFFF;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  padding: 6px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Animation utilities */
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(225, 6, 0, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(225, 6, 0, 0.9);
+  }
+}
+
+.glow-pulse-red {
+  animation: pulse-red 2.5s infinite;
+}
