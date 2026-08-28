@@ -105,6 +105,20 @@ export const getCustomerProfile = async (req, res) => {
     const purchases = await SaleHistory.find({ customerId: customer._id }).populate('carId').sort({ saleDate: -1 });
     const activities = await ActivityLog.find({ userId: customer._id }).sort({ timestamp: -1 });
 
+    res.json({
+      success: true,
+      data: {
+        customer,
+        deals,
+        purchases,
+        activities
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 // @desc    Get safe public sales statistics (aggregate stats only)
 // @route   GET /api/sales/public-stats
 export const getPublicSalesStatistics = async (req, res) => {
